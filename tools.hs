@@ -11,12 +11,9 @@ closestMeasurement points dist =
 
 -- List of measurements -> Dist   -> Magnitude
 approximateAirBlast :: [Measurement] -> Double -> Double
-approximateAirBlast points dist = 
-    let 
+approximateAirBlast points dist = yRef - 9 * (dist / xRef)
+    where
         (xRef, yRef) = closestMeasurement points dist
-        a = dist / xRef
-    in
-        yRef - 9 * log a
 
 approximateGroundVibration :: [Measurement] -> Double -> Double 
 approximateGroundVibration points dist = yRef * ((dist / xRef) ** (-b))
