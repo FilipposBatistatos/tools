@@ -1,15 +1,19 @@
+import Data.List (minimumBy)
+import Data.Ord (comparing)
+
 --                 Distance, Magnitude
 type Measurement = (Double, Double)
 
 -- List of Measurements -> Distance -> Closest measurement
 closestMeasurement :: [Measurement] -> Double -> Measurement
-closestMeasurement points dist = minimumBy (first) dist
+closestMeasurement points dist = 
+    minimumBy (comparing (\(d, _) -> abs (d - dist))) points
 
 -- List of measurements -> Dist   -> Magnitude
 approx :: [Measurement] -> Double -> Double
 approx points dist = 
     let 
-        (xRef, yRef) = closestPoint points dist
+        (xRef, yRef) = closestMeasurement points dist
         a = dist / xRef
     in
         yRef - 9 * log a
