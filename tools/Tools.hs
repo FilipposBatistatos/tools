@@ -1,3 +1,5 @@
+module Tools where
+
 import Data.List (minimumBy)
 import Data.Ord (comparing)
 
