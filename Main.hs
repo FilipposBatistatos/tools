@@ -1,6 +1,8 @@
 module Main where
 
-import Tools
+import Tools.Tools
+import System.IO (hFlush, stdout)
+import Text.Read (readMaybe)
 
 data Command 
     = CmdAdd Measurement
@@ -9,6 +11,7 @@ data Command
     | CmdList 
     | CmdHelp
     | CmdQuit
+    | CmdUnknown String
     deriving (Show, Eq)
 
 data SessionState = SessionState 
@@ -16,18 +19,29 @@ data SessionState = SessionState
     , siteExponent :: Double
     } deriving (Show, Eq)
 
-parseCommand :: String -> Either String Command
+parseCommand :: String -> Command
 parseCommand input = case words input of 
-    []              -> Left "Empty command"
-    ["quit"]        -> Right CmdQuit
-    ["exit"]        -> Right CmdQuit
-    ["list"]        -> Right CmdList
-    ["setB", b]     -> CmdSetB <$> readEither b
-    ["approx", d]   -> CmdApprox <$> readEither d
+    ["quit"]        -> CmdQuit
+    ["exit"]        -> CmdQuit
+    ["list"]        -> CmdList
+    ["setB", b]     -> CmdSetB <$> b
+    ["approx", d]   -> CmdApprox <$> d
     ["add" : rest]  -> CmdAdd <$> parseMeasurementArgs rest
-    (name : _)      -> Left ("Unknown command: " ++ name)
+    (name : _)      -> CmdUnknown ("Unknown command: " ++ name)
 
-repl :: SessonState -> IO ()
+parseMeasurementArgs :: String -> Maybe Measurement
+parseMeasurementArgs input = case words input of 
+    [dStr, gvStr, abStr] -> 
+        Measurement
+            <$> parseDouble dStr
+            <*> parseDouble gvStr
+            <*> parseDouble abStr
+    _ -> Nothing
+
+parseDouble :: String -> Maybe Double
+parseDouble = readMaybe  
+
+repl :: SessionState -> IO ()
 repl state = do
     putStr "tools> "
     hFlush stdout

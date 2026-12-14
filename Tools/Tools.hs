@@ -1,4 +1,4 @@
-module Tools where
+module Tools.Tools where
 
 import Data.List (minimumBy)
 import Data.Ord (comparing)
