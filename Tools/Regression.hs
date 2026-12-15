@@ -1,4 +1,4 @@
-module Tools.Tools where
+module Tools.Regression where
 
 import Data.List (minimumBy)
 import Data.Ord (comparing)
@@ -47,8 +47,8 @@ approxByRef ref dist = Measurement
 approxAB :: Measurement -> Double -> AirBlast
 approxAB m dist = mAirBlast m - 9 * logBase 2 (dist / mDistance m)
 
--- Reference measurement -> Dist -> Ground Vibration magnitude in mm/s
+-- site constant -> Reference measurement -> Dist -> Ground Vibration magnitude in mm/s
 approxGV :: Measurement -> Double -> GroundVibration
 approxGV m dist = mGroundVibration m * ((dist / mDistance m) ** (-b))
-    where 
+    where
         b = 1.6
